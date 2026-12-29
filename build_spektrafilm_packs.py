@@ -168,7 +168,7 @@ EDITIONS = {
         "input_cs": "Panasonic V-Log",
         "target": "lumix_realtime_vlog",
         "stops_above_midgray": "auto",
-        "title_suffix": " VL",
+        "title_suffix": "",
         "file_prefix": "V_",
         "all_s1f": "SPK_VLOG.S1F",
         "all_ini": "SPK_VLOG.INI",
