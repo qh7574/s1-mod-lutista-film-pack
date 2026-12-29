@@ -1,8 +1,11 @@
 # Lutista+ SpektraFilm Expansion Pack (`s1-mod-lutista-film-pack`)
 
-为 **Panasonic Lumix DC-S1 V2.40 + Lutista+ (`LUT.S1P`)** 打造的物理胶片模拟扩展包构建仓库，上游光谱与乳剂物理模型直接拉取自 **[andreavolpato/spektrafilm](https://github.com/andreavolpato/spektrafilm)**。
+为 **Panasonic Lumix DC-S1 V2.40 + [Lutista+ (`LUT.S1P`)](https://github.com/qh7574/s1-mod-lutista-plus)** 打造的物理胶片模拟扩展包构建仓库，上游光谱与乳剂物理模型直接拉取自 **[andreavolpato/spektrafilm](https://github.com/andreavolpato/spektrafilm)**。
 
-同时提供 **两套独立标定版本**（均完整修复反转片直接扫描，杜绝正片反色；且每套均导出 **单文件 `.S1F`** 与 **开放可编辑 `.INI + .S1L`** 双格式，两套命名与文件名互不冲突，可单独拷入也可同时共存）：
+> [!TIP]
+> **不想本地搭建 Python 环境？** 直接前往 **[Releases 页面](https://github.com/qh7574/s1-mod-lutista-film-pack/releases)** 下载预打包好的 `.zip` 扩展包，解压至存储卡 `LUTISTA\FILM\` 即可即插即用。
+
+同时提供 **两套独立标定版本**（均完整修复反转片直接扫描，杜绝正片反色；且每套均导出 **单文件 `.S1F`（ALL-IN-ONE / 按品牌分装）** 与 **开放可编辑 `.INI + .S1L`** 格式，两套命名与文件名互不冲突，可单独拷入也可同时共存）：
 
 | 版本目录 | 输入格调 | 起跳 ISO | 特点与适用场景 |
 | :--- | :---: | :---: | :--- |
@@ -41,12 +44,16 @@
 ## 相机装卡使用步骤
 
 1. 在存储卡的 `LUTISTA\` 下新建 `FILM\` 目录（即 `A:\LUTISTA\FILM\` 或 `B:\LUTISTA\FILM\`）。
-2. 按需拷入（**`.S1F` 与 `.INI` 同一套勿同时放，避免列表重复；但 `STD` 版与 `V-Log` 版可同时共存**）：
-   - **ISO 100 日常版（`.S1F` 单文件）**：拷入 `out/std/s1f/SPK_STD.S1F`（或分包 `STD_KODK.S1F` / `STD_CINE.S1F` / `STD_FUJI.S1F`）
-   - **ISO 100 日常版（`.INI + .S1L` 可编辑）**：拷入 `out/std/ini/` 内的 `SPK_STD.INI` + 全部 `S_*.S1L`
-   - **ISO 640 V-Log 版（`.S1F` 单文件）**：拷入 `out/vlog/s1f/SPK_VLOG.S1F`（或分包 `VLG_KODK.S1F` / `VLG_CINE.S1F` / `VLG_FUJI.S1F`）
-   - **ISO 640 V-Log 版（`.INI + .S1L` 可编辑）**：拷入 `out/vlog/ini/` 内的 `SPK_VLOG.INI` + 全部 `V_*.S1L`
+2. 从 **[Releases 页面](https://github.com/qh7574/s1-mod-lutista-film-pack/releases)** 下载对应压缩包并直接解压到 `LUTISTA\FILM\`（或从本地 `out/` 拷入）。**注意：同一套（如 `STD`）的 `INI` / `S1F 分装` / `S1F ALL-IN-ONE` 三选一即可，勿重复放入以免菜单出现同名条目；但 `STD` 版与 `V-Log` 版可同时共存**：
+   - **ISO 100 日常版（`.S1F` ALL-IN-ONE 单文件，最省心）**：`SPK_STD.S1F`
+   - **ISO 100 日常版（`.S1F` 按品牌分装，按需挑选）**：`STD_KODK.S1F`（柯达负片）/ `STD_CINE.S1F`（电影卷）/ `STD_FUJI.S1F`（富士与反转片）
+   - **ISO 100 日常版（`.INI + .S1L` 可编辑配方）**：`SPK_STD.INI` + 全部 `S_*.S1L`
+   - **ISO 640 V-Log 版（`.S1F` ALL-IN-ONE 单文件）**：`SPK_VLOG.S1F`
+   - **ISO 640 V-Log 版（`.S1F` 按品牌分装）**：`VLG_KODK.S1F` / `VLG_CINE.S1F` / `VLG_FUJI.S1F`
+   - **ISO 640 V-Log 版（`.INI + .S1L` 可编辑配方）**：`SPK_VLOG.INI` + 全部 `V_*.S1L`
 3. 机内进入 Lutista+ → `LUT` → **工作模式** 切至 **`胶片模拟`**（建议保持**照片格调联动**开启，选 `STD` 版自动切回 ISO 100 标准格调，选 `VL` 版自动切到 V-Log）。
+
+> **提示**：开启胶片颗粒会增加 24MP JPEG 高频细节与单张文件体积，松下机身会按本轮开机最大 JPG 体积保守重算连拍余量 `r`（重启后恢复），属机身原生机制；若需要更高连拍张数，可在快捷浮窗随时临时关闭颗粒。
 
 ---
 
