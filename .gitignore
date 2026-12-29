@@ -1,0 +1,7 @@
+.venv/
+upstream/
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+out/
