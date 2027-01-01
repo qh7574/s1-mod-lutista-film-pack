@@ -21,23 +21,23 @@
 
 ## 收录胶片清单（15 支 × STD / V-Log 两套）
 
-| 分类 | 胶片名称 | 上游光谱档案 (`spektrafilm`) | 印放 / 扫描管线 | 默认光学风格 |
+| 分类 | 胶片名称 | 上游光谱档案 (`spektrafilm`) | 印放 / 扫描管线 | 默认光学风格（对齐上游物理模型） |
 | :--- | :--- | :--- | :--- | :--- |
-| 柯达负片 | `Portra 160` | `kodak_portra_160` | `kodak_portra_endura` | 细腻负片颗粒 |
-| 柯达负片 | `Portra 400` | `kodak_portra_400` | `kodak_portra_endura` | 柔和黑柔 + 中等负片颗粒 |
-| 柯达负片 | `Portra 800` | `kodak_portra_800` | `kodak_portra_endura` | 轻微光晕 + 偏粗负片颗粒 |
-| 柯达负片 | `Portra 800 +2` | `kodak_portra_800_push2` | `kodak_portra_endura` | 电影光晕 + 迫冲粗犷颗粒 |
-| 柯达负片 | `Kodak Gold 200` | `kodak_gold_200` | `kodak_endura_premier` | 暖调黑柔 + 经典负片颗粒 |
-| 柯达负片 | `Kodak Ektar 100` | `kodak_ektar_100` | `kodak_ultra_endura` | 超细颗粒 |
-| 电影卷 | `Vision3 50D` | `kodak_vision3_50d` | `kodak_2383` | 轻微光晕 + 细腻电影颗粒 |
-| 电影卷 | `Vision3 250D` | `kodak_vision3_250d` | `kodak_2383` | 电影光晕 + 中等电影颗粒 |
-| 电影卷 | `Vision3 200T` | `kodak_vision3_200t` | `kodak_2383` | 灯光片电影光晕 + 中等颗粒 |
-| 电影卷 | `Vision3 500T` | `kodak_vision3_500t` | `kodak_2383` | 标志性 500T 黑柔+光晕 + 粗犷颗粒 |
-| 富士负片 | `Fuji Pro 400H` | `fujifilm_pro_400h` | `fujifilm_crystal_archive_typeii` | 柔和黑柔 + 中等颗粒 |
-| 富士负片 | `Fuji C200` | `fujifilm_c200` | `fujifilm_crystal_archive_typeii` | 轻微黑柔 + 中等颗粒 |
-| 反转正片 | `Fuji Velvia 100` | `fujifilm_velvia_100` | `scan_film=True`（正片直扫） | 极细反转片颗粒 |
-| 反转正片 | `Fuji Provia 100F` | `fujifilm_provia_100f` | `scan_film=True`（正片直扫） | 细腻反转片颗粒 |
-| 反转正片 | `Ektachrome 100` | `kodak_ektachrome_100` | `scan_film=True`（正片直扫） | 细腻反转片颗粒 |
+| 柯达负片 | `Portra 160` | `kodak_portra_160` | `kodak_portra_endura` | 无辉光（强抗光晕层）+ 细腻负片颗粒 |
+| 柯达负片 | `Portra 400` | `kodak_portra_400` | `kodak_portra_endura` | 无辉光（强抗光晕层）+ 中等负片颗粒 |
+| 柯达负片 | `Portra 800` | `kodak_portra_800` | `kodak_portra_endura` | 高阈值克制光晕 + 偏粗负片颗粒 |
+| 柯达负片 | `Portra 800 +2` | `kodak_portra_800_push2` | `kodak_portra_endura` | 高阈值克制光晕 + 迫冲粗犷颗粒 |
+| 柯达负片 | `Kodak Gold 200` | `kodak_gold_200` | `kodak_endura_premier` | 紧贴高光红橙光晕（弱抗光晕层）+ 经典颗粒 |
+| 柯达负片 | `Kodak Ektar 100` | `kodak_ektar_100` | `kodak_ultra_endura` | 无辉光 + 超细颗粒 |
+| 电影卷 | `Vision3 50D` | `kodak_vision3_50d` | `kodak_2383` | 无辉光（碳黑层）+ 超细电影颗粒 |
+| 电影卷 | `Vision3 250D` | `kodak_vision3_250d` | `kodak_2383` | 高阈值克制电影光晕 + 中等电影颗粒 |
+| 电影卷 | `Vision3 200T` | `kodak_vision3_200t` | `kodak_2383` | 高阈值灯光片光晕 + 中等颗粒 |
+| 电影卷 | `Vision3 500T` | `kodak_vision3_500t` | `kodak_2383` | 紧贴强灯源电影光晕 + 较高 ISO 中等颗粒 |
+| 富士负片 | `Fuji Pro 400H` | `fujifilm_pro_400h` | `fujifilm_crystal_archive_typeii` | 无辉光（强抗光晕层）+ 中等颗粒 |
+| 富士负片 | `Fuji C200` | `fujifilm_c200` | `fujifilm_crystal_archive_typeii` | 紧贴高光红橙光晕（弱抗光晕层）+ 中等颗粒 |
+| 反转正片 | `Fuji Velvia 100` | `fujifilm_velvia_100` | `scan_film=True`（正片直扫） | 无辉光 + 极细反转片颗粒 |
+| 反转正片 | `Fuji Provia 100F` | `fujifilm_provia_100f` | `scan_film=True`（正片直扫） | 无辉光 + 细腻反转片颗粒 |
+| 反转正片 | `Ektachrome 100` | `kodak_ektachrome_100` | `scan_film=True`（正片直扫） | 无辉光 + 细腻反转片颗粒 |
 
 ---
 

@@ -32,115 +32,122 @@ REPO_ROOT = Path(__file__).resolve().parent
 UPSTREAM_URL = "https://github.com/andreavolpato/spektrafilm.git"
 UPSTREAM_DIR = REPO_ROOT / "upstream" / "spektrafilm"
 
-# Curated flagship catalog of 15 iconic analog stocks grouped into 3 themed packs
+# Curated flagship catalog of 15 iconic analog stocks grouped into 3 themed packs.
+# Glow/Halation & Grain parameters are calibrated directly against upstream spektrafilm:
+#   - Diffusion filter (Black Mist) is OFF by default in upstream spektrafilm (never adds lens fog).
+#   - Halation follows upstream _HALATION_PRESETS[(use, antihalation)]:
+#       * strong (Portra 160/400, Ektar, Vision3 50D, Pro 400H, Slides): OFF (1.5% / ~11px micro-edge)
+#       * weak   (Gold 200, Fuji C200): tight high-threshold specular halation (small, thr=76, str=20)
+#       * high-ISO / cine (Portra 800/+2, Vision3 250D/200T/500T): restrained specular-only halation
+#   - Grain mode/strength calibrated to upstream 24MP (6.0 um/px) Y RMS & 9-point grain_luma curve.
 CATALOG = [
     # --- Pack 1: Kodak Still Color Negative ---
     {
         "pack": "kodak", "code": "P160", "title": "Portra 160",
         "film": "kodak_portra_160", "print": "kodak_portra_endura",
         "strength": 100,
-        "glow": "off", "glow_str": 25, "glow_rad": "med", "glow_thr": 65,
-        "grain": "fine", "grain_str": 22, "grain_chroma": 1, "particle_area": 0.14,
+        "glow": "off", "glow_str": 15, "glow_rad": "small", "glow_thr": 84,
+        "grain": "fine", "grain_str": 32, "grain_chroma": 1, "particle_area": 0.14,
     },
     {
         "pack": "kodak", "code": "P400", "title": "Portra 400",
         "film": "kodak_portra_400", "print": "kodak_portra_endura",
         "strength": 100,
-        "glow": "mist", "glow_str": 20, "glow_rad": "med", "glow_thr": 68,
-        "grain": "med", "grain_str": 30, "grain_chroma": 1, "particle_area": 0.22,
+        "glow": "off", "glow_str": 15, "glow_rad": "small", "glow_thr": 84,
+        "grain": "med", "grain_str": 36, "grain_chroma": 1, "particle_area": 0.20,
     },
     {
         "pack": "kodak", "code": "P800", "title": "Portra 800",
         "film": "kodak_portra_800", "print": "kodak_portra_endura",
         "strength": 100,
-        "glow": "halation", "glow_str": 25, "glow_rad": "med", "glow_thr": 64,
-        "grain": "med", "grain_str": 42, "grain_chroma": 1, "particle_area": 0.34,
+        "glow": "halation", "glow_str": 12, "glow_rad": "small", "glow_thr": 84,
+        "grain": "med", "grain_str": 40, "grain_chroma": 1, "particle_area": 0.26,
     },
     {
         "pack": "kodak", "code": "P8P2", "title": "Portra 800 +2",
         "film": "kodak_portra_800_push2", "print": "kodak_portra_endura",
         "strength": 100,
-        "glow": "halation", "glow_str": 30, "glow_rad": "med", "glow_thr": 62,
-        "grain": "coarse", "grain_str": 52, "grain_chroma": 1, "particle_area": 0.45,
+        "glow": "halation", "glow_str": 15, "glow_rad": "small", "glow_thr": 82,
+        "grain": "coarse", "grain_str": 42, "grain_chroma": 1, "particle_area": 0.32,
     },
     {
         "pack": "kodak", "code": "G200", "title": "Kodak Gold 200",
         "film": "kodak_gold_200", "print": "kodak_endura_premier",
         "strength": 100,
-        "glow": "mist", "glow_str": 25, "glow_rad": "med", "glow_thr": 64,
-        "grain": "med", "grain_str": 34, "grain_chroma": 1, "particle_area": 0.24,
+        "glow": "halation", "glow_str": 20, "glow_rad": "small", "glow_thr": 76,
+        "grain": "med", "grain_str": 42, "grain_chroma": 1, "particle_area": 0.22,
     },
     {
         "pack": "kodak", "code": "E100", "title": "Kodak Ektar 100",
         "film": "kodak_ektar_100", "print": "kodak_ultra_endura",
         "strength": 100,
-        "glow": "off", "glow_str": 20, "glow_rad": "small", "glow_thr": 70,
-        "grain": "fine", "grain_str": 18, "grain_chroma": 0, "particle_area": 0.11,
+        "glow": "off", "glow_str": 15, "glow_rad": "small", "glow_thr": 85,
+        "grain": "fine", "grain_str": 26, "grain_chroma": 0, "particle_area": 0.11,
     },
     # --- Pack 2: Kodak Vision3 Motion Picture + 2383 Print ---
     {
         "pack": "cine", "code": "V50D", "title": "Vision3 50D",
         "film": "kodak_vision3_50d", "print": "kodak_2383",
         "strength": 100,
-        "glow": "halation", "glow_str": 25, "glow_rad": "small", "glow_thr": 68,
-        "grain": "fine", "grain_str": 18, "grain_chroma": 0, "particle_area": 0.10,
+        "glow": "off", "glow_str": 12, "glow_rad": "small", "glow_thr": 86,
+        "grain": "fine", "grain_str": 26, "grain_chroma": 0, "particle_area": 0.10,
     },
     {
         "pack": "cine", "code": "V250", "title": "Vision3 250D",
         "film": "kodak_vision3_250d", "print": "kodak_2383",
         "strength": 100,
-        "glow": "halation", "glow_str": 32, "glow_rad": "med", "glow_thr": 64,
-        "grain": "med", "grain_str": 28, "grain_chroma": 1, "particle_area": 0.20,
+        "glow": "halation", "glow_str": 12, "glow_rad": "small", "glow_thr": 84,
+        "grain": "med", "grain_str": 36, "grain_chroma": 1, "particle_area": 0.20,
     },
     {
         "pack": "cine", "code": "V200", "title": "Vision3 200T",
         "film": "kodak_vision3_200t", "print": "kodak_2383",
         "strength": 100,
-        "glow": "halation", "glow_str": 38, "glow_rad": "med", "glow_thr": 62,
-        "grain": "med", "grain_str": 28, "grain_chroma": 1, "particle_area": 0.20,
+        "glow": "halation", "glow_str": 14, "glow_rad": "small", "glow_thr": 82,
+        "grain": "med", "grain_str": 35, "grain_chroma": 1, "particle_area": 0.20,
     },
     {
         "pack": "cine", "code": "V500", "title": "Vision3 500T",
         "film": "kodak_vision3_500t", "print": "kodak_2383",
         "strength": 100,
-        "glow": "both", "glow_str": 42, "glow_rad": "large", "glow_thr": 58,
-        "grain": "coarse", "grain_str": 38, "grain_chroma": 1, "particle_area": 0.34,
+        "glow": "halation", "glow_str": 18, "glow_rad": "small", "glow_thr": 80,
+        "grain": "med", "grain_str": 46, "grain_chroma": 1, "particle_area": 0.26,
     },
     # --- Pack 3: Fujifilm & Classic Positive Slide Reversal ---
     {
         "pack": "fuji", "code": "F400", "title": "Fuji Pro 400H",
         "film": "fujifilm_pro_400h", "print": "fujifilm_crystal_archive_typeii",
         "strength": 100,
-        "glow": "mist", "glow_str": 22, "glow_rad": "med", "glow_thr": 66,
-        "grain": "med", "grain_str": 28, "grain_chroma": 1, "particle_area": 0.21,
+        "glow": "off", "glow_str": 15, "glow_rad": "small", "glow_thr": 84,
+        "grain": "med", "grain_str": 38, "grain_chroma": 1, "particle_area": 0.20,
     },
     {
         "pack": "fuji", "code": "F200", "title": "Fuji C200",
         "film": "fujifilm_c200", "print": "fujifilm_crystal_archive_typeii",
         "strength": 100,
-        "glow": "mist", "glow_str": 20, "glow_rad": "med", "glow_thr": 66,
-        "grain": "med", "grain_str": 32, "grain_chroma": 1, "particle_area": 0.23,
+        "glow": "halation", "glow_str": 20, "glow_rad": "small", "glow_thr": 76,
+        "grain": "med", "grain_str": 44, "grain_chroma": 1, "particle_area": 0.22,
     },
     {
         "pack": "fuji", "code": "VELV", "title": "Fuji Velvia 100",
         "film": "fujifilm_velvia_100", "print": "kodak_portra_endura",
         "strength": 100,
-        "glow": "off", "glow_str": 20, "glow_rad": "small", "glow_thr": 72,
-        "grain": "fine", "grain_str": 16, "grain_chroma": 0, "particle_area": 0.10,
+        "glow": "off", "glow_str": 15, "glow_rad": "small", "glow_thr": 86,
+        "grain": "fine", "grain_str": 28, "grain_chroma": 0, "particle_area": 0.12,
     },
     {
         "pack": "fuji", "code": "PROV", "title": "Fuji Provia 100F",
         "film": "fujifilm_provia_100f", "print": "kodak_portra_endura",
         "strength": 100,
-        "glow": "off", "glow_str": 20, "glow_rad": "small", "glow_thr": 72,
-        "grain": "fine", "grain_str": 18, "grain_chroma": 0, "particle_area": 0.11,
+        "glow": "off", "glow_str": 15, "glow_rad": "small", "glow_thr": 86,
+        "grain": "fine", "grain_str": 26, "grain_chroma": 0, "particle_area": 0.12,
     },
     {
         "pack": "fuji", "code": "EKTC", "title": "Ektachrome 100",
         "film": "kodak_ektachrome_100", "print": "kodak_portra_endura",
         "strength": 100,
-        "glow": "off", "glow_str": 20, "glow_rad": "small", "glow_thr": 70,
-        "grain": "fine", "grain_str": 20, "grain_chroma": 0, "particle_area": 0.12,
+        "glow": "off", "glow_str": 15, "glow_rad": "small", "glow_thr": 86,
+        "grain": "fine", "grain_str": 30, "grain_chroma": 0, "particle_area": 0.14,
     },
 ]
 
@@ -233,10 +240,15 @@ def measure_grain_luma_curve(
 ) -> list[int]:
     """Directly measure a stock's 9-point luminance granularity curve from spektrafilm's
     real 3-sublayer Poisson-Binomial emulsion model using a single 25-band step-wedge."""
+    n_bands = 25
+    band_w = 64
     params = init_params(film_profile=film_profile, print_profile=print_profile)
     params.debug.lut_mode = False
     params.debug.deactivate_stochastic_effects = False
     params.camera.auto_exposure = False
+    # Exact DC-S1 full-frame 24MP pixel pitch (36mm / 6000px = 6.0 um/px)!
+    params.camera.film_format_mm = (n_bands * band_w) * 6.0 / 1000.0
+    params.scanner.preview_resize_factors = 1.0
     if params.film.is_positive:
         params.io.scan_film = True
     params.io.input_color_space = "sRGB"
@@ -246,14 +258,12 @@ def measure_grain_luma_curve(
     params.film_render.grain.active = True
     params.film_render.grain.sublayers_active = True
     params.film_render.grain.particle_area_um2 = particle_area
-    params.film_render.grain.blur = 0.6
+    params.film_render.grain.blur = 0.65
     params.film_render.halation.active = False
     params.print_render.glare.active = False
     params = digest_params(params)
     pipe = SimulationPipeline(params)
 
-    n_bands = 25
-    band_w = 64
     evs = np.linspace(-6.0, 6.0, n_bands)
     strips = [np.full((band_w, band_w, 3), float(0.18 * (2.0 ** ev)), dtype=np.float32) for ev in evs]
     wedge = np.concatenate(strips, axis=1)

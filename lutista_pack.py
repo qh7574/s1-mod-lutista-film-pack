@@ -160,6 +160,7 @@ def encode_optics(
     glow_str: int = 35,
     glow_rad: str = "med",
     glow_thr: int = 60,
+    glow_tint: int = 1,
     grain: str = "med",
     grain_str: int = 30,
     grain_profile: str = "custom",
@@ -175,12 +176,13 @@ def encode_optics(
     else:
         grp = GPROF_MAP[grain_profile]
         luma9 = [24, 118, 215, 255, 228, 168, 102, 48, 10]
+    glow_no_tint = 0 if glow_tint else 1
     return struct.pack(
         "<8B9B3B",
         gm, max(0, min(100, glow_str)), gr, max(0, min(100, glow_thr)),
         grm, max(0, min(100, grain_str)), grp, 1 if grain_chroma else 0,
         *luma9,
-        0, 0, 0,
+        glow_no_tint, 0, 0,
     )
 
 
@@ -250,6 +252,8 @@ def write_film_pack(
             ini_lines.append(f"glow_str={op['glow_str']}")
             ini_lines.append(f"glow_rad={op['glow_rad']}")
             ini_lines.append(f"glow_thr={op['glow_thr']}")
+            if not op.get("glow_tint", 1):
+                ini_lines.append("glow_tint=0")
             ini_lines.append(f"grain={op['grain']}")
             ini_lines.append(f"grain_str={op['grain_str']}")
             ini_lines.append("grain_luma=" + ",".join(str(int(x)) for x in op["grain_luma"]))
